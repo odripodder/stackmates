@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>স্বাস্থ্যসেবা - আপনার স্বাস্থ্য আমাদের অঙ্গীকার</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6fdc;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ff6b6b;
+            --text-color: #333;
+            --light-text: #6c757d;
+        }
+        
+        body {
+            font-family: 'SolaimanLipi', 'Arial', sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #4a6fdc 0%, #8e9efc 100%);
+            color: white;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://picsum.photos/seed/healthcare/1920/600.jpg');
+            background-size: cover;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            background-color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .logo i {
+            font-size: 60px;
+            color: var(--primary-color);
+        }
+        
+        .feature-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+        }
+        
+        .mental-health-icon {
+            background-color: #e3f2fd;
+            color: #2196f3;
+        }
+        
+        .body-health-icon {
+            background-color: #e8f5e9;
+            color: #4caf50;
+        }
+        
+        .pregnancy-icon {
+            background-color: #fce4ec;
+            color: #e91e63;
+        }
+        
+        .childcare-icon {
+            background-color: #fff3e0;
+            color: #ff9800;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+        
+        .privacy-section {
+            background-color: var(--secondary-color);
+            padding: 60px 0;
+        }
+        
+        .privacy-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            padding: 12px 15px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3a5bc4;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 10px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .step.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .step.completed {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 20px;
+            height: 2px;
+            background-color: #e0e0e0;
+            transform: translateY(-50%);
+        }
+        
+        .step.completed:not(:last-child)::after {
+            background-color: #4caf50;
+        }
+        
+        .disease-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .disease-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .disease-card.selected {
+            background-color: #e3f2fd;
+            border-color: var(--primary-color);
+        }
+        
+        .review-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .review-stars {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+        
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+        }
+        
+        .modal-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 15px 15px 0 0;
+            border: none;
+        }
+        
+        .tab-content {
+            padding: 30px 0;
+        }
+        
+        .nav-tabs .nav-link {
+            border-radius: 10px 10px 0 0;
+            border: none;
+            color: var(--light-text);
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .cure-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .progress-container {
+            margin: 20px 0;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 1000;
+            max-width: 300px;
+        }
+        
+        .notification.success {
+            border-left: 4px solid #4caf50;
+        }
+        
+        .notification.error {
+            border-left: 4px solid #f44336;
+        }
+        
+        .notification.info {
+            border-left: 4px solid #2196f3;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 50px 0;
+            }
+            
+            .step {
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+                margin: 0 5px;
+            }
+            
+            .step:not(:last-child)::after {
+                width: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle me-2"></i>
+            <span id="notificationText"></span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-heartbeat me-2"></i>স্বাস্থ্যসেবা
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">বৈশিষ্ট্য</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#privacy">গোপনীয়তা নীতি</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#register">নিবন্ধন</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reviews">পর্যালোচনা</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="logo-container">
+                        <div class="logo">
+                            <i class="fas fa-heart-pulse"></i>
+                        </div>
+                    </div>
+                    <h1 class="display-4 fw-bold mb-4">আপনার স্বাস্থ্য, আমাদের অঙ্গীকার</h1>
+                    <p class="lead mb-4">মানসিক স্বাস্থ্য, শারীরিক স্বাস্থ্য, গর্ভাবস্থায় মায়েদের নিরাপত্তা এবং শিশুদের যত্ন - সবকিছু এক ছাদের নিচে</p>
+                    <button class="btn btn-light btn-lg" onclick="scrollToSection('features')">
+                        আরও জানুন <i class="fas fa-arrow-down ms-2"></i>
+                    </button>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://picsum.photos/seed/healthcare-hero/600/400.jpg" alt="Healthcare" class="img-fluid rounded-3 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <h2 class="section-title">আমাদের সেবাসমূহ</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mental-health-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h4 class="card-title">মানসিক স্বাস্থ্য</h4>
+                            <p class="card-text">মানসিক সুস্থতা পরীক্ষা এবং পরামর্শ পরিষেবা</p>
+                            <button class="btn btn-outline-primary" onclick="showFeatureDetails('mental')">
+                                বিস্তারিত জানুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon body-health-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <h4 class="card-title">শারীরিক স্বাস্থ্য</h4>
+                            <p class="card-text">সম্পূর্ণ শারীরিক পরীক্ষা এবং স্বাস্থ্য পরামর্শ</p>
+                            <button class="btn btn-outline-primary" onclick="showFeatureDetails('body')">
+                                বিস্তারিত জানুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon pregnancy-icon">
+                                <i class="fas fa-baby"></i>
+                            </div>
+                            <h4 class="card-title">গর্ভাবস্থা যত্ন</h4>
+                            <p class="card-text">গর্ভবতী মায়েদের জন্য বিশেষ যত্ন এবং নিরাপত্তা</p>
+                            <button class="btn btn-outline-primary" onclick="showFeatureDetails('pregnancy')">
+                                বিস্তারিত জানুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon childcare-icon">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <h4 class="card-title">শিশু যত্ন</h4>
+                            <p class="card-text">শিশুদের স্বাস্থ্য পরীক্ষা এবং বিকাশমূলক পরামর্শ</p>
+                            <button class="btn btn-outline-primary" onclick="showFeatureDetails('childcare')">
+                                বিস্তারিত জানুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Policy Section -->
+    <section id="privacy" class="privacy-section">
+        <div class="container">
+            <h2 class="section-title">গোপনীয়তা নীতি</h2>
+            <div class="privacy-content">
+                <p class="lead">আমরা আপনার তথ্যের গোপনীয়তা রক্ষা করতে প্রতিশ্রুতিবদ্ধ। আমাদের গোপনীয়তা নীতি অনুযায়ী:</p>
+                <ul class="list-unstyled">
+                    <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> আপনার ব্যক্তিগত তথ্য সম্পূর্ণ নিরাপদে সংরক্ষিত থাকবে</li>
+                    <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> আপনার স্বাস্থ্য তথ্য কখনো তৃতীয় পক্ষের সাথে শেয়ার করা হবে না</li>
+                    <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> আপনার ইমেল পাসকি সম্পূর্ণ এনক্রিপ্টেড থাকবে</li>
+                    <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> আপনি যেকোনো সময় আপনার অ্যাকাউন্ট মুছে ফেলতে পারবেন</li>
+                    <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> আমরা আপনার তথ্য শুধুমাত্র সেবা উন্নতির জন্য ব্যবহার করব</li>
+                </ul>
+                <div class="text-center mt-4">
+                    <button class="btn btn-primary" onclick="acceptPrivacyPolicy()">
+                        গোপনীয়তা নীতি গ্রহণ করুন
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="py-5">
+        <div class="container">
+            <h2 class="section-title">নিবন্ধন করুন</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <ul class="nav nav-tabs mb-4" id="registrationTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="free-tab" data-bs-toggle="tab" data-bs-target="#free" type="button" role="tab">
+                                        ফ্রি সংস্করণ
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="premium-tab" data-bs-toggle="tab" data-bs-target="#premium" type="button" role="tab">
+                                        প্রিমিয়াম সংস্করণ
+                                    </button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="registrationTabsContent">
+                                <div class="tab-pane fade show active" id="free" role="tabpanel">
+                                    <div class="step-indicator mb-4">
+                                        <div class="step active" id="step1">1</div>
+                                        <div class="step" id="step2">2</div>
+                                        <div class="step" id="step3">3</div>
+                                    </div>
+                                    <form id="registrationForm">
+                                        <div id="step1Content">
+                                            <h4 class="mb-3">ব্যক্তিগত তথ্য</h4>
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <label for="name" class="form-label">নাম</label>
+                                                    <input type="text" class="form-control" id="name" required>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="age" class="form-label">বয়স</label>
+                                                    <input type="number" class="form-control" id="age" required>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="location" class="form-label">অবস্থান</label>
+                                                    <input type="text" class="form-control" id="location" required>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="email" class="form-label">ইমেল</label>
+                                                    <input type="email" class="form-control" id="email" required>
+                                                </div>
+                                            </div>
+                                            <div class="mt-4">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="awarenessPermission" required>
+                                                    <label class="form-check-label" for="awarenessPermission">
+                                                        আমি সচেতনতা এবং নির্দেশনা পেতে সম্মতি জানাচ্ছি
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="text-end mt-4">
+                                                <button type="button" class="btn btn-primary" onclick="nextStep(1)">
+                                                    পরবর্তী <i class="fas fa-arrow-right ms-2"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div id="step2Content" style="display: none;">
+                                            <h4 class="mb-3">ইমেল যাচাইকরণ</h4>
+                                            <p class="mb-3">আপনার ইমেলে পাঠানো পাসকি লিখুন:</p>
+                                            <div class="input-group mb-3">
+                                                <input type="text" class="form-control" id="passkey" placeholder="পাসকি লিখুন">
+                                                <button class="btn btn-outline-secondary" type="button" onclick="sendPasskey()">
+                                                    পাসকি পাঠান
+                                                </button>
+                                            </div>
+                                            <div class="d-flex justify-content-between mt-4">
+                                                <button type="button" class="btn btn-outline-secondary" onclick="prevStep(2)">
+                                                    <i class="fas fa-arrow-left me-2"></i> পূর্ববর্তী
+                                                </button>
+                                                <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                                                    পরবর্তী <i class="fas fa-arrow-right ms-2"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div id="step3Content" style="display: none;">
+                                            <h4 class="mb-3">স্বাস্থ্য অবস্থা নির্বাচন করুন</h4>
+                                            <p class="mb-3">আপনি কোন রোগ বা অবস্থায় ভুগছেন তা নির্বাচন করুন:</p>
+                                            <div class="disease-container">
+                                                <div class="disease-card" onclick="selectDisease(this, 'মাথাব্যথা')">
+                                                    <h5>মাথাব্যথা</h5>
+                                                    <p class="mb-0 text-muted">মাঝে মাঝে বা নিয়মিত মাথাব্যথা</p>
+                                                </div>
+                                                <div class="disease-card" onclick="selectDisease(this, 'উচ্চ রক্তচাপ')">
+                                                    <h5>উচ্চ রক্তচাপ</h5>
+                                                    <p class="mb-0 text-muted">উচ্চ রক্তচাপ সমস্যা</p>
+                                                </div>
+                                                <div class="disease-card" onclick="selectDisease(this, 'ডায়াবেটিস')">
+                                                    <h5>ডায়াবেটিস</h5>
+                                                    <p class="mb-0 text-muted">ডায়াবেটিস বা রক্তে শর্করার সমস্যা</p>
+                                                </div>
+                                                <div class="disease-card" onclick="selectDisease(this, 'অবসাদ')">
+                                                    <h5>অবসাদ</h5>
+                                                    <p class="mb-0 text-muted">মানসিক অবসাদ বা উদ্বেগ</p>
+                                                </div>
+                                                <div class="disease-card" onclick="selectDisease(this, 'ঘুমের সমস্যা')">
+                                                    <h5>ঘুমের সমস্যা</h5>
+                                                    <p class="mb-0 text-muted">অনিদ্রা বা ঘুমের সমস্যা</p>
+                                                </div>
+                                                <div class="disease-card" onclick="selectDisease(this, 'অন্যান্য')">
+                                                    <h5>অন্যান্য</h5>
+                                                    <p class="mb-0 text-muted">অন্য কোনো স্বাস্থ্য সমস্যা</p>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex justify-content-between mt-4">
+                                                <button type="button" class="btn btn-outline-secondary" onclick="prevStep(3)">
+                                                    <i class="fas fa-arrow-left me-2"></i> পূর্ববর্তী
+                                                </button>
+                                                <button type="button" class="btn btn-primary" onclick="completeRegistration()">
+                                                    নিবন্ধন সম্পন্ন করুন <i class="fas fa-check ms-2"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="tab-pane fade" id="premium" role="tabpanel">
+                                    <div class="text-center py-5">
+                                        <h4>প্রিমিয়াম সংস্করণ</h4>
+                                        <p class="lead">প্রিমিয়াম সংস্করণে আপনি পাবেন:</p>
+                                        <ul class="list-unstyled text-start">
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> সীমাহীন স্বাস্থ্য পরীক্ষা</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> বিশেষজ্ঞ ডাক্তারের সাথে সরাসরি পরামর্শ</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> ব্যক্তিগত স্বাস্থ্য পরিকল্পনা</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> ২৪/৭ স্বাস্থ্য সহায়তা</li>
+                                        </ul>
+                                        <h5 class="mt-4">মাসিক মূল্য: ৫০০ টাকা</h5>
+                                        <button class="btn btn-primary btn-lg mt-3" onclick="showNotification('info', 'প্রিমিয়াম সংস্করণ শীঘ্রই আসছে!')">
+                                            আসন্নে
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">ব্যবহারকারীদের পর্যালোচনা</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-2">"এই অ্যাপটি আমার জন্য খুবই উপকারী হয়েছে। আমি আমার মানসিক স্বাস্থ্য নিয়ে অনেক ভালো পরামর্শ পেয়েছি।"</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://picsum.photos/seed/user1/50/50.jpg" alt="User" class="rounded-circle me-2">
+                            <div>
+                                <h6 class="mb-0">রহিম উদ্দিন</h6>
+                                <small class="text-muted">ঢাকা</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="mb-2">"গর্ভাবস্থায় আমার জন্য এই অ্যাপটি একটি আশীর্বাদ। আমি নিয়মিত টিপস এবং পরামর্শ পাচ্ছি।"</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://picsum.photos/seed/user2/50/50.jpg" alt="User" class="rounded-circle me-2">
+                            <div>
+                                <h6 class="mb-0">সালমা বেগম</h6>
+                                <small class="text-muted">চট্টগ্রাম</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-2">"আমার শিশুর যত্নের জন্য এই অ্যাপটি খুবই সহায়ক। ভ্যাকসিনের সময়সূচী এবং বিকাশমূলক টিপস পেয়েছি।"</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://picsum.photos/seed/user3/50/50.jpg" alt="User" class="rounded-circle me-2">
+                            <div>
+                                <h6 class="mb-0">করিম মিয়া</h6>
+                                <small class="text-muted">রাজশাহী</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#reviewModal">
+                    আপনার পর্যালোচনা দিন
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disease Cure Section (Hidden by default) -->
+    <section id="diseaseCure" class="py-5" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">আপনার চিকিৎসা পরিকল্পনা</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="cure-card">
+                        <h4 id="diseaseName" class="mb-3"></h4>
+                        <div class="progress-container">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>চিকিৎসার অগ্রগতি</span>
+                                <span id="progressPercent">0%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" id="progressBar" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div id="cureInstructions" class="mt-4">
+                            <!-- Cure instructions will be loaded here -->
+                        </div>
+                        <div class="mt-4">
+                            <button class="btn btn-primary" onclick="updateProgress()">
+                                আজকের চিকিৎসা সম্পন্ন করুন
+                            </button>
+                            <button class="btn btn-outline-secondary ms-2" onclick="contactDoctor()">
+                                ডাক্তারের সাথে যোগাযোগ করুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Modal -->
+    <div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="reviewModalLabel">আপনার পর্যালোচনা দিন</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reviewForm">
+                        <div class="mb-3">
+                            <label for="reviewName" class="form-label">আপনার নাম</label>
+                            <input type="text" class="form-control" id="reviewName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reviewRating" class="form-label">রেটিং</label>
+                            <div class="d-flex">
+                                <i class="fas fa-star fa-2x text-warning me-1 rating-star" data-rating="1"></i>
+                                <i class="fas fa-star fa-2x text-warning me-1 rating-star" data-rating="2"></i>
+                                <i class="fas fa-star fa-2x text-warning me-1 rating-star" data-rating="3"></i>
+                                <i class="fas fa-star fa-2x text-warning me-1 rating-star" data-rating="4"></i>
+                                <i class="fas fa-star fa-2x text-warning rating-star" data-rating="5"></i>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reviewText" class="form-label">আপনার মতামত</label>
+                            <textarea class="form-control" id="reviewText" rows="4" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">বাতিল</button>
+                    <button type="button" class="btn btn-primary" onclick="submitReview()">জমা দিন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature Details Modal -->
+    <div class="modal fade" id="featureModal" tabindex="-1" aria-labelledby="featureModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="featureModalLabel">বৈশিষ্ট্যের বিবরণ</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="featureModalBody">
+                    <!-- Feature details will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">বন্ধ</button>
+                    <button type="button" class="btn btn-primary" onclick="startFeature()">শুরু করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-heartbeat me-2"></i>স্বাস্থ্যসেবা</h5>
+                    <p>আপনার স্বাস্থ্য, আমাদের অঙ্গীকার</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="mt-3 mt-md-0">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-white">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2023 স্বাস্থ্যসেবা. সর্বস্বত্ব সংরক্ষিত.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global variables
+        let currentStep = 1;
+        let selectedDisease = '';
+        let userProgress = 0;
+        let selectedRating = 0;
+        let generatedPasskey = '';
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Rating stars
+            const ratingStars = document.querySelectorAll('.rating-star');
+            ratingStars.forEach(star => {
+                star.addEventListener('click', function() {
+                    selectedRating = parseInt(this.getAttribute('data-rating'));
+                    updateRatingStars(selectedRating);
+                });
+            });
+        });
+        
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Show notification
+        function showNotification(type, message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notification.className = 'notification ' + type;
+            notificationText.textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Accept privacy policy
+        function acceptPrivacyPolicy() {
+            showNotification('success', 'গোপনীয়তা নীতি গ্রহণ করা হয়েছে!');
+            scrollToSection('register');
+        }
+        
+        // Registration steps
+        function nextStep(step) {
+            if (step === 1) {
+                // Validate form
+                const name = document.getElementById('name').value;
+                const age = document.getElementById('age').value;
+                const location = document.getElementById('location').value;
+                const email = document.getElementById('email').value;
+                const awarenessPermission = document.getElementById('awarenessPermission').checked;
+                
+                if (!name || !age || !location || !email) {
+                    showNotification('error', 'অনুগ্রহ করে সব তথ্য পূরণ করুন');
+                    return;
+                }
+                
+                if (!awarenessPermission) {
+                    showNotification('error', 'অনুগ্রহ করে সচেতনতা এবং নির্দেশনা পেতে সম্মতি জানান');
+                    return;
+                }
+                
+                // Update step indicators
+                document.getElementById('step1').classList.add('completed');
+                document.getElementById('step1').classList.remove('active');
+                document.getElementById('step2').classList.add('active');
+                
+                // Hide current step and show next
+                document.getElementById('step1Content').style.display = 'none';
+                document.getElementById('step2Content').style.display = 'block';
+                
+                currentStep = 2;
+            } else if (step === 2) {
+                const passkey = document.getElementById('passkey').value;
+                
+                if (!passkey) {
+                    showNotification('error', 'অনুগ্রহ করে পাসকি লিখুন');
+                    return;
+                }
+                
+                if (passkey !== generatedPasskey) {
+                    showNotification('error', 'ভুল পাসকি! আবার চেষ্টা করুন');
+                    return;
+                }
+                
+                // Update step indicators
+                document.getElementById('step2').classList.add('completed');
+                document.getElementById('step2').classList.remove('active');
+                document.getElementById('step3').classList.add('active');
+                
+                // Hide current step and show next
+                document.getElementById('step2Content').style.display = 'none';
+                document.getElementById('step3Content').style.display = 'block';
+                
+                currentStep = 3;
+            }
+        }
+        
+        function prevStep(step) {
+            if (step === 2) {
+                // Update step indicators
+                document.getElementById('step2').classList.remove('active');
+                document.getElementById('step1').classList.add('active');
+                
+                // Hide current step and show previous
+                document.getElementById('step2Content').style.display = 'none';
+                document.getElementById('step1Content').style.display = 'block';
+                
+                currentStep = 1;
+            } else if (step === 3) {
+                // Update step indicators
+                document.getElementById('step3').classList.remove('active');
+                document.getElementById('step2').classList.add('active');
+                
+                // Hide current step and show previous
+                document.getElementById('step3Content').style.display = 'none';
+                document.getElementById('step2Content').style.display = 'block';
+                
+                currentStep = 2;
+            }
+        }
+        
+        // Send passkey
+        function sendPasskey() {
+            const email = document.getElementById('email').value;
+            
+            if (!email) {
+                showNotification('error', 'অনুগ্রহ করে আগে ইমেল লিখুন');
+                return;
+            }
+            
+            // Generate random passkey
+            generatedPasskey = Math.floor(100000 + Math.random() * 900000).toString();
+            
+            // In a real application, this would send an email
+            showNotification('info', `পাসকি ${generatedPasskey} আপনার ইমেলে পাঠানো হয়েছে (ডেমো উদ্দেশ্যে)`);
+        }
+        
+        // Select disease
+        function selectDisease(element, disease) {
+            // Remove previous selection
+            document.querySelectorAll('.disease-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selection to current element
+            element.classList.add('selected');
+            selectedDisease = disease;
+        }
+        
+        // Complete registration
+        function completeRegistration() {
+            if (!selectedDisease) {
+                showNotification('error', 'অনুগ্রহ করে একটি রোগ নির্বাচন করুন');
+                return;
+            }
+            
+            // Update step indicators
+            document.getElementById('step3').classList.add('completed');
+            
+            // Show disease cure section
+            document.getElementById('diseaseName').textContent = selectedDisease + ' এর চিকিৎসা পরিকল্পনা';
+            
+            // Load cure instructions based on selected disease
+            loadCureInstructions(selectedDisease);
+            
+            // Show disease cure section
+            document.getElementById('diseaseCure').style.display = 'block';
+            
+            // Scroll to disease cure section
+            scrollToSection('diseaseCure');
+            
+            showNotification('success', 'নিবন্ধন সফলভাবে সম্পন্ন হয়েছে!');
+        }
+        
+        // Load cure instructions
+        function loadCureInstructions(disease) {
+            const cureInstructions = document.getElementById('cureInstructions');
+            
+            // Different instructions for different diseases
+            const instructions = {
+                'মাথাব্যথা': `
+                    <h5>চিকিৎসা নির্দেশিকা:</h5>
+                    <ul>
+                        <li>প্রতিদিন কমপক্ষে ৮ গ্লাস পানি পান করুন</li>
+                        <li>নিয়মিত ব্যায়াম করুন (কমপক্ষে ৩০ মিনিট)</li>
+                        <li>পর্যাপ্ত ঘুম (৭-৮ ঘন্টা) নিন</li>
+                        <li>চাপ কমানোর জন্য ধ্যান করুন</li>
+                        <li>প্রয়োজনে ব্যথানাশক ওষুধ গ্রহণ করুন</li>
+                    </ul>
+                    <p class="mt-3"><strong>পরবর্তী পরীক্ষার তারিখ:</strong> ৭ দিন পর</p>
+                `,
+                'উচ্চ রক্তচাপ': `
+                    <h5>চিকিৎসা নির্দেশিকা:</h5>
+                    <ul>
+                        <li>কম লবণ যুক্ত খাবার খান</li>
+                        <li>নিয়মিত রক্তচাপ পরিমাপ করুন</li>
+                        <li>ওষুধ নির্ধারিত সময়ে খান</li>
+                        <li>ধূমপান এবং অ্যালকোহল পরিহার করুন</li>
+                        <li>স্ট্রেস ম্যানেজমেন্ট কৌশল অনুসরণ করুন</li>
+                    </ul>
+                    <p class="mt-3"><strong>পরবর্তী পরীক্ষার তারিখ:</strong> ৩ দিন পর</p>
+                `,
+                'ডায়াবেটিস': `
+                    <h5>চিকিৎসা নির্দেশিকা:</h5>
+                    <ul>
+                        <li>নিয়মিত রক্তের শর্করা পরিমাপ করুন</li>
+                        <li>ডায়েট প্ল্যান অনুসরণ করুন</li>
+                        <li>নির্ধারিত ওষুধ সময়মতো খান</li>
+                        <li>নিয়মিত ব্যায়াম করুন</li>
+                        <li>পা এবং ত্বকের যত্ন নিন</li>
+                    </ul>
+                    <p class="mt-3"><strong>পরবর্তী পরীক্ষার তারিখ:</strong> ৫ দিন পর</p>
+                `,
+                'অবসাদ': `
+                    <h5>চিকিৎসা নির্দেশিকা:</h5>
+                    <ul>
+                        <li>নিয়মিত থেরাপি সেশানে যোগ দিন</li>
+                        <li>নির্ধারিত ওষুধ সময়মতো খান</li>
+                        <li>ধ্যান এবং শ্বাসক্রিয়া অনুশীলন করুন</li>
+                        <li>সামাজিক কার্যকলাপে অংশগ্রহণ করুন</li>
+                        <li>পর্যাপ্ত ঘুম এবং সুষম খাদ্য গ্রহণ করুন</li>
+                    </ul>
+                    <p class="mt-3"><strong>পরবর্তী পরীক্ষার তারিখ:</strong> ৭ দিন পর</p>
+                `,
+                'ঘুমের সমস্যা': `
+                    <h5>চিকিৎসা নির্দেশিকা:</h5>
+                    <ul>
+                        <li>নির্দিষ্ট সময়ে ঘুমাতে যান এবং ওঠেন</li>
+                        <li>ঘুমানোর আগে ইলেকট্রনিক ডিভাইস এড়িয়ে চলুন</li>
+                        <li>ঘুমানোর আগে গরম দুধ বা চা পান করুন</li>
+                        <li>শোবার ঘরটি শান্ত এবং অন্ধকার রাখুন</li>
+                        <li>প্রয়োজনে চিকিৎসকের পরামর্শ অনুযায়ী ওষুধ গ্রহণ করুন</li>
+                    </ul>
+                    <p class="mt-3"><strong>পরবর্তী পরীক্ষার তারিখ:</strong> ৫ দিন পর</p>
+                `,
+                'অন্যান্য': `
+                    <h5>চিকিৎসা নির্দেশিকা:</h5>
+                    <ul>
+                        <li>আপনার লক্ষণগুলি লিখে রাখুন</li>
+                        <li>পর্যাপ্ত বিশ্রাম নিন</li>
+                        <li>সুষম খাদ্য গ্রহণ করুন</li>
+                        <li>প্রয়োজনে চিকিৎসকের সাথে পরামর্শ করুন</li>
+                        <li>নির্ধারিত ওষুধ সময়মতো খান</li>
+                    </ul>
+                    <p class="mt-3"><strong>পরবর্তী পরীক্ষার তারিখ:</strong> ৭ দিন পর</p>
+                `
+            };
+            
+            cureInstructions.innerHTML = instructions[disease] || instructions['অন্যান্য'];
+        }
+        
+        // Update progress
+        function updateProgress() {
+            userProgress = Math.min(userProgress + 10, 100);
+            document.getElementById('progressBar').style.width = userProgress + '%';
+            document.getElementById('progressPercent').textContent = userProgress + '%';
+            
+            if (userProgress === 100) {
+                showNotification('success', 'আপনার চিকিৎসা সম্পন্ন হয়েছে! আপনি সুস্থ হয়ে উঠেছেন।');
+            } else {
+                showNotification('success', 'আজকের চিকিৎসা সম্পন্ন হয়েছে!');
+            }
+        }
+        
+        // Contact doctor
+        function contactDoctor() {
+            showNotification('info', 'ডাক্তারের সাথে যোগাযোগের জন্য অনুরোধ পাঠানো হয়েছে। শীঘ্রই আপনার সাথে যোগাযোগ করা হবে।');
+        }
+        
+        // Update rating stars
+        function updateRatingStars(rating) {
+            const stars = document.querySelectorAll('.rating-star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('far');
+                    star.classList.add('fas');
+                } else {
+                    star.classList.remove('fas');
+                    star.classList.add('far');
+                }
+            });
+        }
+        
+        // Submit review
+        function submitReview() {
+            const name = document.getElementById('reviewName').value;
+            const text = document.getElementById('reviewText').value;
+            
+            if (!name || !text || selectedRating === 0) {
+                showNotification('error', 'অনুগ্রহ করে সব তথ্য পূরণ করুন এবং রেটিং দিন');
+                return;
+            }
+            
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('reviewModal'));
+            modal.hide();
+            
+            // Show success notification
+            showNotification('success', 'আপনার পর্যালোচনা সফলভাবে জমা দেওয়া হয়েছে!');
+            
+            // Reset form
+            document.getElementById('reviewForm').reset();
+            selectedRating = 0;
+            updateRatingStars(0);
+        }
+        
+        // Show feature details
+        function showFeatureDetails(feature) {
+            const modalBody = document.getElementById('featureModalBody');
+            
+            const features = {
+                'mental': {
+                    title: 'মানসিক স্বাস্থ্য পরীক্ষা',
+                    content: `
+                        <p>আমাদের মানসিক স্বাস্থ্য পরীক্ষা পরিষেবাটি আপনাকে আপনার মানসিক সুস্থতা মূল্যায়ন করতে সাহায্য করবে।</p>
+                        <h5>বৈশিষ্ট্যসমূহ:</h5>
+                        <ul>
+                            <li>অবসাদ পরীক্ষা</li>
+                            <li>উদ্বেগ মূল্যায়ন</li>
+                            <li>স্ট্রেস লেভেল পরিমাপ</li>
+                            <li>ব্যক্তিত্ব পরীক্ষা</li>
+                            <li>মানসিক সুস্থতার টিপস</li>
+                        </ul>
+                        <h5>কিভাবে কাজ করে:</h5>
+                        <p>আপনাকে কিছু প্রশ্নের উত্তর দিতে হবে, এবং আমাদের সিস্টেম আপনার উত্তরের ভিত্তিতে আপনার মানসিক স্বাস্থ্যের অবস্থা মূল্যায়ন করবে।</p>
+                    `
+                },
+                'body': {
+                    title: 'শারীরিক স্বাস্থ্য পরীক্ষা',
+                    content: `
+                        <p>আমাদের শারীরিক স্বাস্থ্য পরীক্ষা পরিষেবাটি আপনার সামগ্রিক শারীরিক স্বাস্থ্য মূল্যায়ন করতে সাহায্য করবে।</p>
+                        <h5>বৈশিষ্ট্যসমূহ:</h5>
+                        <ul>
+                            <li>রক্তচাপ পরীক্ষা</li>
+                            <li>ডায়াবেটিস পরীক্ষা</li>
+                            <li>হৃদযন্ত্রের স্বাস্থ্য পরীক্ষা</li>
+                            <li>শরীরের মাস ইনডেক্স (BMI) পরিমাপ</li>
+                            <li>সামগ্রিক স্বাস্থ্য পরামর্শ</li>
+                        </ul>
+                        <h5>কিভাবে কাজ করে:</h5>
+                        <p>আপনাকে আপনার শারীরিক লক্ষণগুলি সম্পর্কে কিছু প্রশ্নের উত্তর দিতে হবে, এবং আমাদের সিস্টেম আপনার উত্তরের ভিত্তিতে আপনার শারীরিক স্বাস্থ্যের অবস্থা মূল্যায়ন করবে।</p>
+                    `
+                },
+                'pregnancy': {
+                    title: 'গর্ভাবস্থা যত্ন',
+                    content: `
+                        <p>আমাদের গর্ভাবস্থা যত্ন পরিষেবাটি গর্ভবতী মায়েদের জন্য বিশেষভাবে ডিজাইন করা হয়েছে।</p>
+                        <h5>বৈশিষ্ট্যসমূহ:</h5>
+                        <ul>
+                            <li>গর্ভাবস্থার সপ্তাহ অনুযায়ী পরামর্শ</li>
+                            <li>পুষ্টিকর খাদ্য তালিকা</li>
+                            <li>ব্যায়াম নির্দেশিকা</li>
+                            <li>সতর্কতামূলক পরামর্শ</li>
+                            <li>প্রসবের প্রস্তুতি</li>
+                        </ul>
+                        <h5>কিভাবে কাজ করে:</h5>
+                        <p>আপনার গর্ভাবস্থার সপ্তাহ অনুযায়ী আমরা আপনাকে বিশেষ পরামর্শ এবং যত্নের নির্দেশিকা প্রদান করব।</p>
+                    `
+                },
+                'childcare': {
+                    title: 'শিশু যত্ন',
+                    content: `
+                        <p>আমাদের শিশু যত্ন পরিষেবাটি নবজাতক এবং শিশুদের স্বাস্থ্য ও বিকাশের জন্য তৈরি করা হয়েছে।</p>
+                        <h5>বৈশিষ্ট্যসমূহ:</h5>
+                        <ul>
+                            <li>শিশুর বিকাশমূলক মাইলস্টোন ট্র্যাকিং</li>
+                            <li>ভ্যাকসিনেশন সময়সূচী</li>
+                            <li>পুষ্টি পরামর্শ</li>
+                            <li>সাধারণ অসুস্থতার প্রতিকার</li>
+                            <li>শিশুর নিরাপত্তা টিপস</li>
+                        </ul>
+                        <h5>কিভাবে কাজ করে:</h5>
+                        <p>আপনার শিশুর বয়স অনুযায়ী আমরা আপনাকে বিশেষ পরামর্শ এবং যত্নের নির্দেশিকা প্রদান করব।</p>
+                    `
+                }
+            };
+            
+            const featureData = features[feature];
+            modalBody.innerHTML = `
+                <h4>${featureData.title}</h4>
+                ${featureData.content}
+            `;
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('featureModal'));
+            modal.show();
+        }
+        
+        // Start feature
+        function startFeature() {
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('featureModal'));
+            modal.hide();
+            
+            // Scroll to registration section
+            scrollToSection('register');
+            
+            showNotification('info', 'নিবন্ধন করে এই পরিষেবাটি ব্যবহার করুন');
+        }
+    </script>
+</body>
+</html>
